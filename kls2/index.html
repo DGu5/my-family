@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Princesės Kalėdos</title>
+<link rel="icon" type="image/png" href="../oak-tree.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#8a0f57; --hot:#ff2e93; --pink:#ffc2e0; --light:#fff0f8; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  [hidden]{ display:none !important; }
+  body{
+    font-family:'Fredoka',system-ui,sans-serif; color:var(--ink); text-align:center;
+    min-height:100vh; padding:16px 12px 40px; overflow-x:hidden;
+    background:linear-gradient(#ff77bc,#ffc2e0 55%,#ffe6f3) fixed;
+  }
+  main{ max-width:480px; margin:0 auto; position:relative; z-index:1; }
+  .card{
+    background:#fff; border:5px solid var(--hot); border-radius:32px;
+    box-shadow:0 10px 0 #d91d7a; padding:20px 14px;
+  }
+  h1{ font-size:clamp(1.9rem,8.5vw,2.5rem); color:var(--hot); line-height:1.15; margin:8px 0; }
+  h2{ font-size:clamp(1.5rem,7vw,1.9rem); line-height:1.3; margin:8px 0 16px; }
+  p{ font-size:1.2rem; line-height:1.4; }
+  .row{ font-size:2.2rem; margin:12px 0; }
+  .doll{ width:150px; animation:bob 1.8s ease-in-out infinite; }
+  @keyframes bob{ 50%{ transform:translateY(-8px) rotate(2deg); } }
+  .hearts{ font-size:1.25rem; letter-spacing:2px; }
+  .picture{ font-size:clamp(3rem,17vw,4.5rem); line-height:1.3; margin:6px 0; }
+  .options{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .opt{
+    min-width:0; min-height:128px; padding:8px 2px; cursor:pointer; color:var(--ink);
+    font:500 1rem 'Fredoka',system-ui,sans-serif;
+    background:var(--light); border:4px solid var(--pink); border-radius:24px;
+  }
+  .opt span{ display:block; font-size:clamp(2.6rem,14vw,3.6rem); line-height:1.3; }
+  .opt[aria-pressed="true"]{ background:var(--pink); border-color:var(--hot); transform:scale(1.05); }
+  .btn{
+    display:block; width:100%; min-height:64px; margin-top:18px; cursor:pointer;
+    font:700 1.5rem 'Fredoka',system-ui,sans-serif; color:#fff; background:#e0147a;
+    border:0; border-radius:999px; box-shadow:0 6px 0 var(--ink);
+  }
+  .btn:active:not(:disabled){ transform:translateY(5px); box-shadow:0 1px 0 var(--ink); }
+  .btn:disabled{ background:#e9c6d9; box-shadow:0 6px 0 #c99ab3; cursor:default; }
+  .btn:focus-visible,.opt:focus-visible{ outline:4px solid #7c3aed; outline-offset:3px; }
+  .big{ font-size:4.5rem; }
+  .count{ font-size:4rem; font-weight:700; color:var(--hot); }
+  .santa{ display:block; width:100%; max-width:320px; margin:14px auto; border-radius:24px; border:5px solid var(--pink); }
+  .fly{ position:fixed; top:-40px; pointer-events:none; animation:fall linear infinite; z-index:0; }
+  @keyframes fall{ to{ transform:translateY(110vh) rotate(360deg); } }
+  @media (prefers-reduced-motion:reduce){ .doll{ animation:none; } .fly{ display:none; } }
+</style>
+</head>
+<body>
+<main>
+
+  <section class="card" id="start">
+    <svg class="doll" viewBox="0 0 140 170" role="img" aria-label="Princesė su karūna">
+      <path d="M32 70 Q28 20 70 24 Q112 20 108 70 L116 118 Q96 110 92 92 L48 92 Q44 110 24 118 Z" fill="#ffc94d"/>
+      <path d="M70 92 L118 164 Q70 176 22 164 Z" fill="#ff2e93"/>
+      <circle cx="70" cy="62" r="31" fill="#ffdcc2"/>
+      <path d="M39 58 Q44 30 72 31 Q98 32 101 58 Q78 52 66 40 Q58 54 39 58 Z" fill="#ffc94d"/>
+      <path d="M47 30 L50 6 L61 20 L70 2 L79 20 L90 6 L93 30 Z" fill="#ffd700" stroke="#d99a00" stroke-width="2"/>
+      <circle cx="70" cy="22" r="4" fill="#ff2e93"/>
+      <circle cx="59" cy="62" r="4" fill="#3b2a55"/><circle cx="81" cy="62" r="4" fill="#3b2a55"/>
+      <circle cx="51" cy="73" r="5" fill="#ff9bbd"/><circle cx="89" cy="73" r="5" fill="#ff9bbd"/>
+      <path d="M60 75 Q70 84 80 75" fill="none" stroke="#c2185b" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="70" cy="112" r="5" fill="#fff"/><circle cx="70" cy="130" r="5" fill="#fff"/>
+    </svg>
+    <h1>Princesės Kalėdos</h1>
+    <div class="row" aria-hidden="true">🎀🦄🌸👑🦋💖</div>
+    <p>Atsakyk į 10 klausimų!</p>
+    <button class="btn" id="btn-start">▶ Žaisti</button>
+  </section>
+
+  <section class="card" id="quiz" hidden>
+    <div class="hearts" id="hearts" aria-hidden="true"></div>
+    <div class="picture" id="picture" aria-hidden="true"></div>
+    <h2 id="question"></h2>
+    <div class="options" id="options"></div>
+    <button class="btn" id="btn-next" disabled>Toliau 💖</button>
+  </section>
+
+  <section class="card" id="fail" hidden>
+    <div class="big" aria-hidden="true">🦄🌈</div>
+    <h2>Beveik! Neteisingų atsakymų:</h2>
+    <div class="count" id="wrong-count"></div>
+    <p>Pabandykime dar kartą!</p>
+    <button class="btn" id="btn-retry">🔄 Bandyti iš naujo</button>
+  </section>
+
+  <section class="card" id="win" hidden>
+    <div class="big" aria-hidden="true">👑✨</div>
+    <h1>Linksmų Kalėdų, princese Jone!</h1>
+    <img class="santa" id="santa" alt="Kalėdų Senelis sveikina">
+    <p>Viskas teisingai! Tu šaunuolė!</p>
+    <div class="row" aria-hidden="true">🎄🎁🎀💖⭐</div>
+  </section>
+
+</main>
+
+<script>
+const SENELIO_GIF = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExMHh2MmhyMGNnanAxbGlvNTR3b3Z1em1iZXl5ZWl5eWYzdXZobTA2dyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/6bgLVbJeG3qccIKJd4/giphy.gif";
+
+/* p = paveiksliukas, q = klausimas. Pirmas atsakymas visada teisingas (žaidime sumaišoma). */
+const KLAUSIMAI = [
+  { p:"👂🎵", q:"Kas sako „miau“?",        a:[["🐱","Katė"],["🐶","Šuo"],["🐮","Karvė"]] },
+  { p:"🥛",   q:"Kas duoda pieną?",        a:[["🐮","Karvė"],["🐔","Višta"],["🐸","Varlė"]] },
+  { p:"🥚🥚", q:"Kas deda kiaušinius?",    a:[["🐔","Višta"],["🐱","Katė"],["🐶","Šuo"]] },
+  { p:"☁️🌈", q:"Kas skraido?",            a:[["🦋","Drugelis"],["🐢","Vėžlys"],["🐘","Dramblys"]] },
+  { p:"🌊💧", q:"Kas gyvena vandenyje?",   a:[["🐟","Žuvytė"],["🐱","Katė"],["🐰","Zuikis"]] },
+  { p:"🥕🥕", q:"Kas mėgsta morkas?",      a:[["🐰","Zuikis"],["🐟","Žuvytė"],["🕷️","Voras"]] },
+  { p:"🌤️",   q:"Kas šviečia dieną?",      a:[["☀️","Saulė"],["🌙","Mėnulis"],["💡","Lempa"]] },
+  { p:"❄️☃️", q:"Kada būna daug sniego?",  a:[["⛄","Žiemą"],["🏖️","Vasarą"],["🌷","Pavasarį"]] },
+  { p:"🌸🌸🌸", q:"Kiek čia gėlyčių?",    a:[["3️⃣","Trys"],["2️⃣","Dvi"],["5️⃣","Penkios"]] },
+  { p:"🍓",   q:"Kokios spalvos braškė?",  a:[["🔴","Raudona"],["🔵","Mėlyna"],["🟢","Žalia"]] }
+];
+
+const $ = id => document.getElementById(id);
+let nr = 0, teisingi = 0, pasirinkta = null;
+
+function rodyti(ekranas){
+  ["start","quiz","fail","win"].forEach(id => $(id).hidden = id !== ekranas);
+  window.scrollTo(0,0);
+}
+function maisyti(masyvas){
+  const m = [...masyvas];
+  for (let i = m.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [m[i], m[j]] = [m[j], m[i]];
+  }
+  return m;
+}
+function pradeti(){ nr = 0; teisingi = 0; rodyti("quiz"); klausimas(); }
+function klausimas(){
+  const k = KLAUSIMAI[nr];
+  pasirinkta = null;
+  $("hearts").textContent = "💖".repeat(nr + 1) + "🤍".repeat(KLAUSIMAI.length - nr - 1);
+  $("picture").textContent = k.p;
+  $("question").textContent = k.q;
+  $("btn-next").disabled = true;
+  $("options").innerHTML = "";
+  maisyti(k.a).forEach(([ikona, tekstas]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML = `<span aria-hidden="true">${ikona}</span>${tekstas}`;
+    b.onclick = () => {
+      pasirinkta = tekstas;
+      [...$("options").children].forEach(x => x.setAttribute("aria-pressed", x === b));
+      $("btn-next").disabled = false;
+    };
+    $("options").appendChild(b);
+  });
+}
+$("btn-next").onclick = () => {
+  if (pasirinkta === null) return;
+  if (pasirinkta === KLAUSIMAI[nr].a[0][1]) teisingi++;
+  if (++nr < KLAUSIMAI.length) return klausimas();
+  if (teisingi === KLAUSIMAI.length){ $("santa").src = SENELIO_GIF; rodyti("win"); }
+  else { $("wrong-count").textContent = KLAUSIMAI.length - teisingi; rodyti("fail"); }
+};
+$("btn-start").onclick = pradeti;
+$("btn-retry").onclick = pradeti;
+$("santa").onerror = e => e.target.outerHTML = '<div class="big">🎅🎄🎁</div>';
+
+for (let i = 0; i < 16; i++){
+  const s = document.createElement("div");
+  s.className = "fly";
+  s.textContent = ["💖","🌸","✨","🎀"][i % 4];
+  s.setAttribute("aria-hidden", "true");
+  s.style.cssText = `left:${Math.random()*95}vw;font-size:${14+Math.random()*16}px;` +
+    `animation-duration:${7+Math.random()*8}s;animation-delay:${-Math.random()*12}s`;
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
